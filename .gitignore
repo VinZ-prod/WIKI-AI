@@ -1,0 +1,6 @@
+*.exe
+*.dll
+*.zim
+*.zip
+__pycache__/
+*.pyc
