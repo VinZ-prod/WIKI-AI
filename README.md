@@ -25,7 +25,7 @@ ollama pull qwen35-9b-edu
 4. Double-cliquer sur le raccourci **WIKI AI** sur le Bureau.
 
 
-Configuration recommandée (pour une expérience fluide)
+## Configuration recommandée (pour une expérience fluide)
 
     RAM : 16 Go (ou 32 Go si vous ouvrez plusieurs gros fichiers .zim en parallèle).
 
