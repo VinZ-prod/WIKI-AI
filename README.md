@@ -2,7 +2,7 @@
 
 Assistant IA local en français connecté à Wikipédia hors ligne (**Ollama** + **Qwen** + **Kiwix**), avec support multi-fichiers `.zim` et raccourci Bureau.
 
-## ⚡ Prérequis (PowerShell automatique)
+## ⚡ Prérequis (intallation automatique via PowerShell)
 
 ```powershell
 winget install --id Python.Python.3.12 -e --source winget --accept-source-agreements --accept-package-agreements
