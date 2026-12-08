@@ -23,3 +23,22 @@ ollama pull qwen35-9b-edu
 2. Double-cliquer sur **`Installer-WIKI-AI.bat`** (ou clic droit sur `installer.ps1` → *Exécuter avec PowerShell*) et accepter l'admin (`UAC`).
 3. Placer un ou plusieurs fichiers **`.zim`** dans `%LOCALAPPDATA%\WIKI AI`.
 4. Double-cliquer sur le raccourci **WIKI AI** sur le Bureau.
+
+
+Configuration recommandée (pour une expérience fluide)
+
+    RAM : 16 Go (ou 32 Go si vous ouvrez plusieurs gros fichiers .zim en parallèle).
+
+    GPU dédié : Carte NVIDIA avec 8 Go de VRAM (ex. RTX 3060 / 4060) ou GPU AMD compatible ROCm. Avec 8 Go de VRAM, l'intégralité du modèle qwen35-9b-edu tient dans la mémoire vidéo, rendant les réponses quasi instantanées.
+
+    Processeur : 6 à 8 cœurs (Intel Core i5/i7 récent ou AMD Ryzen 5/7).
+
+    Stockage : SSD NVMe avec au moins 70 Go libres si vous téléchargez la version complète de Wikipédia FR.
+
+Sources officielles :
+
+    Prérequis matériels Ollama : Documentation Ollama – Hardware & GPU Support
+
+    Taille et versions des archives Wikipédia hors ligne : Catalogue Kiwix
+
+    Prérequis Python 3.12 sur Windows : Documentation Python – Using Python on Windows
