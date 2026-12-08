@@ -10,19 +10,23 @@ MAX_HISTORIQUE = 4
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(os.environ.get("LOCALAPPDATA", APP_DIR), "WIKI AI")
 
-def _trouver_zim():
+def _trouver_zims():
     env_zim = os.environ.get("ZIM_PATH", "")
     if env_zim and os.path.exists(env_zim):
-        return env_zim
+        return [env_zim]
+    zims = []
     for dossier in (DATA_DIR, APP_DIR):
         if os.path.isdir(dossier):
-            for fichier in sorted(os.listdir(dossier), reverse=True):
+            for fichier in sorted(os.listdir(dossier)):
                 if fichier.lower().endswith(".zim"):
-                    return os.path.join(dossier, fichier)
-    return ""
+                    chemin = os.path.join(dossier, fichier)
+                    if chemin not in zims:
+                        zims.append(chemin)
+    return zims
 
 KIWIX_EXE = os.environ.get("KIWIX_EXE", os.path.join(APP_DIR, "kiwix-serve.exe"))
-ZIM_PATH = _trouver_zim()
+ZIM_PATHS = _trouver_zims()
+ZIM_PATH = ZIM_PATHS[0] if ZIM_PATHS else ""
 OLLAMA_EXE = os.environ.get(
     "OLLAMA_EXE",
     os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs", "Ollama", "ollama.exe"),
@@ -84,7 +88,7 @@ def demarrer_services():
     if not port_ouvert(KIWIX_URL) and os.path.exists(KIWIX_EXE):
         ecrire("[Kiwix] Demarrage en arriere-plan...\n", COULEUR_VERT)
         cmd = [KIWIX_EXE, "--port=8080"]
-        if ZIM_PATH and os.path.exists(ZIM_PATH):
+        if ZIM_PATH and bool(ZIM_PATHS):
             cmd.append(ZIM_PATH)
         lancer_cache(cmd)
         for _ in range(25):
