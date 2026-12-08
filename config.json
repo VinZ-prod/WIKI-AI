@@ -1,0 +1,17 @@
+﻿{
+  "kiwix_url": "http://127.0.0.1:8080",
+  "kiwix_port": 8080,
+  "kiwix_exe": "",
+  "zim_files": [],
+  "scan_zim_folders": [
+    "%LOCALAPPDATA%\\WIKI AI",
+    "C:\\Build_WIKI_AI"
+  ],
+  "ollama_host": "http://127.0.0.1:11434",
+  "ollama_exe": "",
+  "model": "qwen35-9b-edu",
+  "num_ctx": 8192,
+  "temperature": 0.4,
+  "max_historique": 4,
+  "auto_open_tabs": true
+}
